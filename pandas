@@ -1,0 +1,68 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('planilha_prod_feijao.csv')
+
+# 2. Mostrar todas as colunas da tabela
+print("--- COLUNAS DA TABELA ---")
+print(df.columns.tolist())
+print("\n")
+
+# 3. Mostrar a quantidade de linhas e colunas
+linhas, colunas = df.shape
+print("--- DIMENSÕES DO ARQUIVO ---")
+print(f"O arquivo possui {linhas} linhas e {colunas} colunas.")
+print("\n")
+
+# 4. Descobrir qual estado teve o maior lucro estimado em 2023
+df_2023 = df[df['ano'] == 2023]
+
+indice_maior_lucro = df_2023['lucro_estimado_rs'].idxmax()
+
+estado_maior_lucro = df_2023.loc[indice_maior_lucro, 'estado']
+print("--- MAIOR LUCRO EM 2023 ---")
+print(f"O estado com o maior lucro estimado em 2023 foi: {estado_maior_lucro}")
+print("\n")
+
+# 5. Mostrar a produção total de feijão por região do Brasil
+producao_regiao = df.groupby('regiao')['producao_t'].sum()
+print("--- PRODUÇÃO TOTAL POR REGIÃO (Toneladas) ---")
+print(producao_regiao)
+print("\n")
+
+# 6. Calcular a temperatura média registrada em cada região
+temp_media_regiao = df.groupby('regiao')['temperatura_media_c'].mean()
+print("--- TEMPERATURA MÉDIA POR REGIÃO (°C) ---")
+print(temp_media_regiao)
+print("\n")
+
+# 7. Calcular a média de chuva registrada em cada região
+chuva_media_regiao = df.groupby('regiao')['chuva_mm'].mean()
+print("--- CHUVA MÉDIA POR REGIÃO (mm) ---")
+print(chuva_media_regiao)
+print("\n")
+
+# 8. Descobrir qual região apresentou a maior temperatura média
+regiao_mais_quente = temp_media_regiao.idxmax()
+print("--- REGIÃO MAIS QUENTE ---")
+print(f"A região com a maior temperatura média foi: {regiao_mais_quente}")
+print("\n")
+
+# 9. Mostrar a produção de feijão por ano utilizando um gráfico de barras
+producao_ano = df.groupby('ano')['producao_t'].sum()
+
+# Configurando e gerando o gráfico
+plt.figure(figsize=(10, 6)) 
+producao_ano.plot(kind='bar', color='skyblue', edgecolor='black')
+
+# Adicionando título e rótulos
+plt.title('Produção Total de Feijão por Ano', fontsize=14)
+plt.xlabel('Ano', fontsize=12)
+plt.ylabel('Produção Total (Toneladas)', fontsize=12)
+
+# Ajustando o eixo X para que os anos fiquem na horizontal
+plt.xticks(rotation=0)
+
+# Exibindo o gráfico na tela
+plt.tight_layout()
+plt.show()
